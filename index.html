@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NES Emulator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #C9E7FF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: monospace;
+      color: #aaa;
+    }
+
+    #container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* 基于 body 背景 #C9E7FF 的同色系渐变，代替深色实线边框 */
+    .screen-frame {
+      padding: 3px;
+      background: linear-gradient(
+        135deg,
+        #7eb0e0 0%,
+        #a3cff5 22%,
+        #C9E7FF 48%,
+        #d8efff 72%,
+        #8ebfe8 100%
+      );
+      box-shadow: 0 1px 3px rgba(60, 100, 140, 0.2);
+    }
+
+    .screen-frame canvas {
+      display: block;
+      width: 512px;
+      height: 480px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: none;
+    }
+
+    #status {
+      font-size: 14px;
+    }
+
+    #controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    #mute-btn {
+      background: #333;
+      color: #aaa;
+      border: 1px solid #555;
+      padding: 4px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    #mute-btn:hover {
+      background: #444;
+    }
+
+    .rom-row {
+      font-size: 13px;
+    }
+
+    .rom-row input[type="file"] {
+      margin-top: 6px;
+      max-width: 280px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="container">
+    <div class="screen-frame">
+      <canvas id="screen" width="256" height="240"></canvas>
+    </div>
+    <div id="controls">
+      <button id="mute-btn">Mute (M)</button>
+      <label class="rom-row" id="rom-label" hidden>
+        <span>选择 ROM</span>
+        <input type="file" id="rom-file" accept=".nes,.NES,application/octet-stream" />
+      </label>
+    </div>
+    <div id="status">Loading ROM...</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
