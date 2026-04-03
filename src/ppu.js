@@ -1,8 +1,10 @@
 // Ricoh 2C02 PPU - Picture Processing Unit
 import { MirrorMode } from './cartridge.js';
+// 调色板索引 0x30 对应近白色；避免 framebuffer 全 0 时首帧为 #666666 灰底
+const FRAMEBUFFER_IDLE_FILL = 0x30;
 export class PPU {
     // Public framebuffer - palette indices (256x240)
-    framebuffer = new Uint8Array(256 * 240);
+    framebuffer = new Uint8Array(256 * 240).fill(FRAMEBUFFER_IDLE_FILL);
     // VRAM
     nametableRam = new Uint8Array(2048);
     paletteRam = new Uint8Array(32);
@@ -66,6 +68,7 @@ export class PPU {
         this.nmiOutput = false;
         this.nmiOccurred = false;
         this.triggerNmi = false;
+        this.framebuffer.fill(FRAMEBUFFER_IDLE_FILL);
     }
     // CPU-facing register reads ($2000-$2007)
     readRegister(addr) {

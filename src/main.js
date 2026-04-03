@@ -41,6 +41,12 @@ async function main() {
     throw new Error('Canvas element not found');
   }
 
+  const bootCtx = canvas.getContext('2d');
+  if (bootCtx) {
+    bootCtx.fillStyle = '#ffffff';
+    bootCtx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
   status.textContent = '正在加载 ROM...';
   let romBuffer = await tryFetchDefaultRom();
 
@@ -75,16 +81,20 @@ async function main() {
   document.addEventListener('click', resumeAudio);
   document.addEventListener('keydown', resumeAudio);
 
+  const syncMuteButton = (muted) => {
+    if (!muteBtn) return;
+    muteBtn.textContent = muted ? 'Unmute (M)' : 'Mute (M)';
+    muteBtn.classList.toggle('is-muted', muted);
+  };
+
   if (muteBtn) {
     muteBtn.addEventListener('click', () => {
-      const muted = audio.toggleMute();
-      muteBtn.textContent = muted ? 'Unmute (M)' : 'Mute (M)';
+      syncMuteButton(audio.toggleMute());
     });
   }
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyM') {
-      const muted = audio.toggleMute();
-      if (muteBtn) muteBtn.textContent = muted ? 'Unmute (M)' : 'Mute (M)';
+      syncMuteButton(audio.toggleMute());
     }
   });
 

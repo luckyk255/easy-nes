@@ -4,6 +4,8 @@
 
 **特点**：只有 **HTML + JavaScript**，没有 React/Vue，也没有 Webpack/Vite；用任意静态文件服务器打开整个文件夹就能玩。
 
+**在线试玩**（无需本地环境）：[https://luckyk255.github.io/easy-nes/](https://luckyk255.github.io/easy-nes/)
+
 ---
 
 ## 小白也能懂的原理（先懂「在干什么」，再跑起来）
